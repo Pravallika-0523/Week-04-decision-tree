@@ -1,0 +1,59 @@
+WEEK 4 - DECISION TREE CLASSIFICATION
+================================================
+Dataset shape: 178 rows, 13 features
+Class names: class_0, class_1, class_2
+Split sizes: train=106, development=36, test=36
+Split proportions: 60% train / 20% development / 20% test
+Random state: 42; stratify=y used for both splits
+
+DEPTH COMPARISON (5-fold stratified CV on training data)
+Depth 1: CV accuracy=0.548 (+/- 0.060), train=0.660, development=0.667
+Depth 3: CV accuracy=0.850 (+/- 0.052), train=1.000, development=0.917
+Depth 5: CV accuracy=0.859 (+/- 0.048), train=1.000, development=0.917
+Unrestricted: train=1.000, development=0.917
+
+GRID SEARCH (5-fold stratified validation folds)
+Candidates evaluated: 18
+Selected parameters: {'max_depth': 5, 'min_samples_leaf': 1}
+Best CV macro F1: 0.861
+Selected model development accuracy: 0.917
+Selected model development macro F1: 0.923
+
+HELD-OUT TEST RESULTS
+Test accuracy: 0.889
+Test macro F1: 0.895
+Confusion matrix (rows=actual, columns=predicted):
+                    class_0     class_1     class_2
+        class_0          11           1           0
+        class_1           2          12           0
+        class_2           0           1           9
+
+Per-class precision, recall and F1:
+              precision    recall  f1-score   support
+
+     class_0       0.85      0.92      0.88        12
+     class_1       0.86      0.86      0.86        14
+     class_2       1.00      0.90      0.95        10
+
+    accuracy                           0.89        36
+   macro avg       0.90      0.89      0.89        36
+weighted avg       0.89      0.89      0.89        36
+
+ONE CLASSIFICATION ERROR
+Test row index 1: actual=class_2, predicted=class_1.
+This means the selected tree assigned this sample to a different wine class. The classes have overlapping feature patterns, and a small tree uses only a limited number of threshold rules, so some samples can fall on the wrong side of a learned split.
+
+SEPARATE REGRESSION METRICS EXAMPLE
+Actual values: [3.0, 5.0, 2.0, 7.0]
+Predicted values: [2.5, 5.5, 2.0, 6.0]
+MAE: 0.500
+RMSE: 0.612
+
+BOUNDARY CHECKS
+B01: input=[1.0, 2.0]; expected=accept finite numeric values; actual=accepted; result=PASS
+B02: input=[]; expected=raise ValueError for empty input; actual=ValueError: Input must contain at least one feature.; result=PASS
+B03: input=[0.0]; expected=accept a single zero value; actual=accepted; result=PASS
+B04: input=[-1.0, 2.0]; expected=accept finite negative values; actual=accepted; result=PASS
+B05: input=[2.0, 2.0]; expected=accept duplicate values; actual=accepted; result=PASS
+
+Saved output to: /mnt/data/week-04-decision-tree/outputs/run_output.txt

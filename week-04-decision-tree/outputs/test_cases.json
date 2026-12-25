@@ -1,0 +1,48 @@
+[
+  {
+    "case_id": "B01",
+    "input": [
+      1.0,
+      2.0
+    ],
+    "expected": "accept finite numeric values",
+    "actual": "accepted",
+    "result": "PASS"
+  },
+  {
+    "case_id": "B02",
+    "input": [],
+    "expected": "raise ValueError for empty input",
+    "actual": "ValueError: Input must contain at least one feature.",
+    "result": "PASS"
+  },
+  {
+    "case_id": "B03",
+    "input": [
+      0.0
+    ],
+    "expected": "accept a single zero value",
+    "actual": "accepted",
+    "result": "PASS"
+  },
+  {
+    "case_id": "B04",
+    "input": [
+      -1.0,
+      2.0
+    ],
+    "expected": "accept finite negative values",
+    "actual": "accepted",
+    "result": "PASS"
+  },
+  {
+    "case_id": "B05",
+    "input": [
+      2.0,
+      2.0
+    ],
+    "expected": "accept duplicate values",
+    "actual": "accepted",
+    "result": "PASS"
+  }
+]
